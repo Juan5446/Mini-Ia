@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Testela</title>
+    <meta name="description" content="Chat Testela: tu asistente inteligente con IA y redes neuronales.">
+    <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f916.png">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Fondo animado de partículas */
+        #particles-bg {
+            position: fixed;
+            left: 0; top: 0; width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .subtitle {
+            text-align: center;
+            color: #fff;
+            font-size: 1.15em;
+            margin-top: -10px;
+            margin-bottom: 18px;
+            text-shadow: 0 0 8px #00fff7, 0 0 2px #fff;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles-bg"></canvas>
+    <div class="chat-container">
+        <h1>Chat Testela</h1>
+        <div class="subtitle">🤖 Tu asistente inteligente con IA y redes neuronales</div>
+        <!-- La barra de sugerencias rápidas se inserta dinámicamente aquí -->
+        <div id="chat-box" class="chat-box"></div>
+        <form id="chat-form">
+            <input type="text" id="user-input" placeholder="Escribe tu mensaje..." autocomplete="off" required />
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.18.0/dist/tf.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+    // Fondo animado de partículas simple
+    const canvas = document.getElementById('particles-bg');
+    const ctx = canvas.getContext('2d');
+    let w = window.innerWidth, h = window.innerHeight;
+    canvas.width = w; canvas.height = h;
+    let particles = Array.from({length: 38}, () => ({
+        x: Math.random()*w, y: Math.random()*h,
+        r: 1.5+Math.random()*2.5,
+        dx: -0.5+Math.random(), dy: -0.5+Math.random(),
+        c: `rgba(0,255,247,${0.15+Math.random()*0.25})`
+    }));
+    function drawParticles() {
+        ctx.clearRect(0,0,w,h);
+        for (let p of particles) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, 2*Math.PI);
+            ctx.fillStyle = p.c;
+            ctx.shadowColor = "#00fff7";
+            ctx.shadowBlur = 8;
+            ctx.fill();
+            p.x += p.dx; p.y += p.dy;
+            if (p.x<0||p.x>w) p.dx*=-1;
+            if (p.y<0||p.y>h) p.dy*=-1;
+        }
+        requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+    window.addEventListener('resize',()=>{
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = w; canvas.height = h;
+    });
+    </script>
+</body>
+</html>
